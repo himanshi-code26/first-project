@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <h1>StudyAI</h1>
+        </div>
+        <button id="settingsBtn" aria-label="Settings" title="Configure API Key">
+            <i class="fa-solid fa-gear"></i> Settings
+        </button>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2>What do you want to learn today?</h2>
+            <p>Enter any topic and get an easy explanation, key points, MCQs, and a summary.</p>
+            
+            <div class="search-box">
+                <input type="text" id="topicInput" placeholder="e.g., Quantum Computing, Photosynthesis, French Revolution" autocomplete="off" />
+                <button id="generateBtn"><i class="fa-solid fa-sparkles"></i> Generate</button>
+            </div>
+            
+            <div id="loadingIndicator" class="hidden">
+                <div class="spinner"></div>
+                <p>Synthesizing knowledge...</p>
+            </div>
+        </section>
+
+        <section id="resultSection" class="results-container hidden">
+            <div class="card explanation-card">
+                <div class="card-header">
+                    <i class="fa-solid fa-book-open"></i>
+                    <h3>Easy Explanation</h3>
+                </div>
+                <div class="card-body" id="explanationContent"></div>
+            </div>
+
+            <div class="card key-points-card">
+                <div class="card-header">
+                    <i class="fa-solid fa-list-check"></i>
+                    <h3>Key Points</h3>
+                </div>
+                <ul class="card-body" id="keyPointsContent"></ul>
+            </div>
+
+            <div class="card summary-card">
+                <div class="card-header">
+                    <i class="fa-solid fa-bolt"></i>
+                    <h3>Short Summary</h3>
+                </div>
+                <div class="card-body" id="summaryContent"></div>
+            </div>
+
+            <div class="card mcq-card">
+                <div class="card-header">
+                    <i class="fa-solid fa-clipboard-question"></i>
+                    <h3>Quiz (5 MCQs)</h3>
+                </div>
+                <div class="card-body" id="mcqContent"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="close-btn" id="closeSettings">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="apiKey">Google Gemini API Key</label>
+                    <input type="password" id="apiKey" placeholder="Enter your API key" />
+                    <p class="help-text">Your API key is stored locally in your browser and never sent to our servers. <a href="https://aistudio.google.com/app/apikey" target="_blank">Get one here</a>.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveSettingsBtn" class="primary-btn">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
